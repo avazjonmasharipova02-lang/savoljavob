@@ -1,0 +1,12 @@
+<div class="stats">
+  <span class="stat answers{% if item.has_accepted %} solved{% endif %}"><b>{{ item.answers_count }}</b> javob</span>
+  <span class="stat"><b>{{ item.views }}</b> ko'rish</span>
+</div>
+<div class="q-body">
+  <h2>{{ item.title }}</h2>
+  <p>{{ item.body|truncatechars:160 }}</p>
+  <div class="q-foot">
+    <span class="tags">{% for tag in item.tags.all %}<span class="tag">{{ tag.name }}</span>{% endfor %}</span>
+    <span class="who">{{ item.author.username }} &middot; {{ item.created_at|date:"d.m.Y" }}</span>
+  </div>
+</div>

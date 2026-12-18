@@ -1,0 +1,61 @@
+/* Dizayn: dasturchilar forumi. To'q panel, monospace logotip, savollar qatorlar ro'yxatida */
+:root {
+  --bar: #111827;
+  --bg: #f5f6f8;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --line: #e3e6ea;
+  --accent: #0e7c66;
+  --tag: #e6eef7;
+  --tag-text: #2c4a6e;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.55 "Segoe UI", system-ui, sans-serif; }
+.brand, .tag, code { font-family: "Cascadia Code", Consolas, "Courier New", monospace; }
+.bar { border-top: 4px solid var(--accent); background: var(--bar); }
+.bar-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; max-width: 1160px; margin: 0 auto; padding: 10px 20px; }
+.brand { color: #fff; text-decoration: none; font-size: 1.05rem; font-weight: 700; }
+.brand span { color: #34d399; }
+.bar nav { display: flex; flex-wrap: wrap; gap: 2px; }
+.bar nav a { padding: 6px 10px; border-radius: 6px; color: #d1d5db; text-decoration: none; font-size: .9rem; }
+.bar nav a:hover, .bar nav a:focus-visible { background: #1f2937; color: #fff; }
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 28px; align-items: start; max-width: 1160px; margin: 0 auto; padding: 26px 20px 56px; }
+h1 { margin: 0 0 6px; font-size: 1.7rem; font-weight: 600; }
+.note { max-width: 70ch; margin: 0 0 18px; color: var(--muted); }
+.questions { overflow: hidden; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+.question { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 18px; padding: 16px 18px; border-bottom: 1px solid var(--line); }
+.question:last-child { border-bottom: 0; }
+.question:hover { background: #fafbfc; }
+.stats { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; color: var(--muted); font-size: .8rem; }
+.stat b { color: var(--text); font-size: .95rem; }
+.answers { padding: 2px 8px; border: 1px solid var(--line); border-radius: 6px; }
+.answers.solved { background: var(--accent); border-color: var(--accent); color: #fff; }
+.answers.solved b { color: #fff; }
+.question h2 { margin: 0 0 4px; color: var(--accent); font-size: 1.05rem; font-weight: 600; }
+.question p { margin: 0 0 10px; color: #4b5563; }
+.q-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { padding: 1px 8px; border-radius: 4px; background: var(--tag); color: var(--tag-text); font-size: .78rem; }
+.who { color: var(--muted); font-size: .8rem; }
+.aside { display: flex; flex-direction: column; gap: 16px; }
+.box { padding: 16px 18px; border: 1px solid #efd9a6; border-radius: 10px; background: #fdf7e6; }
+.box h3 { margin: 0 0 8px; font-size: .82rem; text-transform: uppercase; letter-spacing: .06em; }
+.box ul { margin: 0; padding-left: 18px; font-size: .9rem; }
+.box p { margin: 0; font-size: .9rem; }
+.box-api { border-color: var(--line); background: #fff; }
+.search { display: flex; gap: 8px; margin-bottom: 10px; }
+input, button { font: inherit; padding: 8px 12px; border: 1px solid #c9ced6; border-radius: 6px; }
+input { flex: 1; min-width: 0; background: #fff; color: var(--text); }
+input:focus { outline: 3px solid #b7e4d8; border-color: var(--accent); }
+button { background: var(--accent); border-color: var(--accent); color: #fff; cursor: pointer; }
+button:disabled { opacity: .4; cursor: default; }
+.status { color: var(--muted); font-size: .9rem; }
+.pager { display: flex; gap: 8px; padding-top: 16px; }
+.empty { padding: 18px; }
+code { font-size: .88em; }
+@media (max-width: 860px) {
+  .layout { grid-template-columns: 1fr; }
+  .question { grid-template-columns: 1fr; gap: 8px; }
+  .stats { flex-direction: row; align-items: center; }
+}
+

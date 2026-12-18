@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-head">
+  <h1>So'nggi savollar</h1>
+  <p class="note">Dasturlash bo'yicha savol berish, javob yozish, javoblarga ovoz berish va eng yaxshi javobni tanlash tizimi. Bu sahifa <b>serverda</b> tayyorlangan (SSR): Django HTML'ni tayyor holda yuboradi.</p>
+</section>
+<div class="questions">
+  {% for item in items %}
+    <article class="question">{% include "_card.html" %}</article>
+  {% empty %}
+    <p class="empty">Hozircha ma'lumot yo'q. <code>python manage.py seed</code> buyrug'ini ishga tushiring.</p>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,43 @@
+{% load static %}<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Savol-javob forumi</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+  <header class="bar">
+    <div class="bar-inner">
+      <a class="brand" href="{% url 'home' %}"><span>&gt;</span> savol_javob<span>_</span></a>
+      <nav aria-label="Asosiy menyu">
+        <a href="{% url 'home' %}">Savollar (SSR)</a>
+        <a href="{% url 'csr' %}">CSR</a>
+        <a href="{% url 'swagger' %}">Swagger</a>
+        <a href="{% url 'redoc' %}">Redoc</a>
+        <a href="/api/">API</a>
+        <a href="{% url 'admin:index' %}">Admin</a>
+      </nav>
+    </div>
+  </header>
+  <div class="layout">
+    <main>{% block content %}{% endblock %}</main>
+    <aside class="aside">
+      <section class="box">
+        <h3>Savol berish qoidalari</h3>
+        <ul>
+          <li>Sarlavha aniq va kamida 10 belgi bo'lsin.</li>
+          <li>Ko'pi bilan 5 ta teg tanlang.</li>
+          <li>Xato matnini yoki skrinshotni qo'shing.</li>
+          <li>Yordam bergan javobni qabul qiling.</li>
+        </ul>
+      </section>
+      <section class="box box-api">
+        <h3>API</h3>
+        <p>Savollar: <code>/api/questions/</code><br>Javoblar: <code>/api/answers/</code><br>Teglar: <code>/api/tags/</code></p>
+      </section>
+    </aside>
+  </div>
+  {% block scripts %}{% endblock %}
+</body>
+</html>
